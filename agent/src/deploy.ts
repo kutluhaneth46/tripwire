@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { parseEther, formatEther, parseAbi, type Address, type Hex } from "viem";
 import { tripwireAbi, tripwireVaultAbi, mockUSDAbi } from "./abi.ts";
 import {
-  DEPLOYMENT_PATH, DESTINATIONS, REACTIVE_FAUCET_BASE, saveDeployment, addressOf, account, lasnaClient, lasnaWallet,
+  DEPLOYMENT_PATH, DESTINATIONS, REACTIVE_FAUCET_BASE, saveDeployment, addressOf, account, lasnaClient, lasnaWallet, LASNA_TIP,
   destClient, destWallet, lasnaTx, destTx, type ChainKey, type Deployment,
 } from "./config.ts";
 
@@ -81,6 +81,7 @@ async function deployTripwire(): Promise<{ address: Address; block: number; tx: 
   const lc = lasnaClient();
   const lw = lasnaWallet("deployer");
   const hash = await lw.deployContract({
+    maxPriorityFeePerGas: LASNA_TIP,
     abi: tripwireAbi,
     bytecode: bytecode.Tripwire,
     args: [owner.address, RULES],
@@ -141,6 +142,7 @@ async function wire(tripwire: Address, vaults: Deployment["vaults"]) {
   if (count === 0n) {
     for (const key of ["base", "unichain"] as ChainKey[]) {
       const hash = await lw.writeContract({
+        maxPriorityFeePerGas: LASNA_TIP,
         address: tripwire,
         abi: tripwireAbi,
         functionName: "addVault",
@@ -154,6 +156,7 @@ async function wire(tripwire: Address, vaults: Deployment["vaults"]) {
   }
   if (!(await lc.readContract({ address: tripwire, abi: tripwireAbi, functionName: "allowed", args: [roles.hosting] }))) {
     const hash = await lw.writeContract({
+        maxPriorityFeePerGas: LASNA_TIP,
       address: tripwire,
       abi: tripwireAbi,
       functionName: "setAllowed",

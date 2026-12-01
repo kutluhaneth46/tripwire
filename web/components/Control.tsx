@@ -66,7 +66,7 @@ export function Control() {
     run(label, CHAINS[k].chain, (w) => w.writeContract({ address: DEPLOYMENT.vaults[k].vault, abi: tripwireVaultAbi, functionName: fn, chain: CHAINS[k].chain, account: account! }), (h) => chainTx(k, h));
 
   const lasnaCall = (fn: "ownerFire" | "ownerRearm", label: string) =>
-    run(label, lasna, (w) => w.writeContract({ address: DEPLOYMENT.tripwire.address, abi: tripwireAbi, functionName: fn, chain: lasna, account: account! }), lasnaTx);
+    run(label, lasna, (w) => w.writeContract({ address: DEPLOYMENT.tripwire.address, abi: tripwireAbi, functionName: fn, chain: lasna, account: account!, maxPriorityFeePerGas: 1_000_000_000n }), lasnaTx);
 
   return (
     <>

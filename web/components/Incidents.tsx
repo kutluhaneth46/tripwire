@@ -39,7 +39,7 @@ function Hop({ k, t, title, href, color }: { k: string; t: string; title: string
 }
 
 function IncidentCard({ i }: { i: Incident }) {
-  const rel = (ts?: number | null) => (ts && i.originTs ? `+${ts - i.originTs}s` : ts ? clock(ts) : "…");
+  const rel = (ts?: number | null) => (ts && i.originTs ? (ts - i.originTs <= 0 ? "same second" : `+${ts - i.originTs}s`) : ts ? clock(ts) : "…");
   return (
     <div className="panel" style={{ marginBottom: 16 }}>
       <div className="row between wrap">
@@ -100,12 +100,12 @@ export function Incidents() {
     if (!v.length) return null;
     return { med: v[Math.floor(v.length / 2)], min: v[0], max: v[v.length - 1], n: v.length };
   };
-  const toFire = stat((r) => r.loop!.firedSeenAt - r.loop!.includedAt);
+  const toFire = stat((r) => r.loop!.firedSeenAt - r.loop!.sentAt);
   const toFar = stat((r) => {
     const far = CHAIN_KEYS.filter((k) => k !== r.loop!.originChain);
-    return Math.max(...far.map((k) => r.loop!.freezes[k].seenAt)) - r.loop!.includedAt;
+    return Math.max(...far.map((k) => r.loop!.freezes[k].seenAt)) - r.loop!.sentAt;
   });
-  const toAll = stat((r) => Math.max(...CHAIN_KEYS.map((k) => r.loop!.freezes[k].seenAt)) - r.loop!.includedAt);
+  const toAll = stat((r) => Math.max(...CHAIN_KEYS.map((k) => r.loop!.freezes[k].seenAt)) - r.loop!.sentAt);
 
   return (
     <>
@@ -117,10 +117,10 @@ export function Incidents() {
       <section className="panel" style={{ marginBottom: 22 }}>
         <h3>Measured with a wall clock</h3>
         <p className="muted" style={{ marginTop: 0 }}>
-          My scenario runner sends the origin transaction, then polls every chain (150 to 250 ms) and records when each step is first visible. Block timestamps only have one second resolution, so this is the finer view of the same loops.
+          My scenario runner sends the bad transaction, then polls every chain (150 to 250 ms) and records when each step is first visible through public RPCs. Every number starts at the moment the transaction is sent, so it includes the origin chain picking it up. Block timestamps only have one second resolution, so this is the finer, end to end view of the same loops. Lasna is read through getLogs, which public RPCs serve a little later than plain contract reads, so the fired column can trail the freezes it caused.
         </p>
         <div className="grid g3">
-          {[["origin included → tripwire fired on Lasna", toFire], ["origin included → the other chain frozen", toFar], ["origin included → every chain frozen", toAll]].map(([label, st]) => {
+          {[["sent → tripwire fired on Lasna", toFire], ["sent → the other chain frozen", toFar], ["sent → every chain frozen", toAll]].map(([label, st]) => {
             const x = st as ReturnType<typeof stat>;
             return (
               <div key={label as string} className="kpi">
@@ -141,9 +141,9 @@ export function Incidents() {
                 <tr key={r.id}>
                   <td className="mono dim">{r.startedAt.slice(5, 16).replace("T", " ")} UTC</td>
                   <td>{r.scenario} <span className="dim">(from {CHAINS[r.loop!.originChain].short})</span></td>
-                  <td className="num">{ms(r.loop!.firedSeenAt - r.loop!.includedAt)}</td>
+                  <td className="num">{ms(r.loop!.firedSeenAt - r.loop!.sentAt)}</td>
                   {CHAIN_KEYS.map((k) => (
-                    <td key={k} className="num">{r.loop!.freezes[k].seenAt - r.loop!.includedAt < 50 ? "at once (local)" : ms(r.loop!.freezes[k].seenAt - r.loop!.includedAt)}</td>
+                    <td key={k} className="num">{ms(r.loop!.freezes[k].seenAt - r.loop!.sentAt)}</td>
                   ))}
                   <td className="mono" style={{ fontSize: 12 }}>
                     <a className="link" href={chainTx(r.loop!.originChain, r.loop!.originTx)} target="_blank" rel="noreferrer">origin</a>{" "}

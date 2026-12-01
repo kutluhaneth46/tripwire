@@ -24,11 +24,25 @@ export interface LoopMeasure {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Public RPCs sit behind load balancers, so a block or receipt we just saw can be missing on the next node for a moment. */
+async function retry<T>(fn: () => Promise<T>, tries = 20): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (i >= tries) throw e;
+      await sleep(250);
+    }
+  }
+}
+
+type Reader = { getBlock: (a: { blockNumber: bigint }) => Promise<{ timestamp: bigint }> };
+const blockTime = async (c: Reader, n: bigint) => Number((await retry(() => c.getBlock({ blockNumber: n }))).timestamp);
+
 export async function waitIncluded(chain: ChainKey, hash: Hex) {
   const r = await destClient(chain).waitForTransactionReceipt({ hash, pollingInterval: 100 });
   const at = Date.now();
-  const block = await destClient(chain).getBlock({ blockNumber: r.blockNumber });
-  return { receipt: r, at, blockTs: Number(block.timestamp) };
+  return { receipt: r, at, blockTs: await blockTime(destClient(chain), r.blockNumber) };
 }
 
 /** Polls Lasna for a Tripwire event matching `match`, starting at `fromBlock`. */
@@ -49,11 +63,11 @@ export async function waitLasnaEvent(
         const e = decodeTripwire(l);
         if (match(e)) {
           const seenAt = Date.now();
-          const block = await c.getBlock({ blockNumber: l.blockNumber! });
-          return { event: e, log: l, seenAt, blockTs: Number(block.timestamp) };
+          return { event: e, log: l, seenAt, blockTs: await blockTime(c, l.blockNumber!) };
         }
       }
-      from = head + 1n;
+      // overlap a few blocks in case the node that served getLogs lagged behind the one that served the head
+      from = head > fromBlock + 4n ? head - 4n : fromBlock;
     }
     await sleep(200);
   }
@@ -94,8 +108,8 @@ export async function measureIncident(d: Deployment, originChain: ChainKey, orig
       );
       if (conf.event.eventName === "FreezeConfirmed") {
         callbackTx = uintToHex(conf.event.args.confirmTx);
-        const r = await destClient(k).getTransactionReceipt({ hash: callbackTx });
-        blockTs = Number((await destClient(k).getBlock({ blockNumber: r.blockNumber })).timestamp);
+        const r = await retry(() => destClient(k).getTransactionReceipt({ hash: callbackTx! }));
+        blockTs = await blockTime(destClient(k), r.blockNumber);
       }
     } catch {
       // acknowledgement not seen in time; the freeze itself was still observed by polling
@@ -121,12 +135,12 @@ export async function measureIncident(d: Deployment, originChain: ChainKey, orig
 export function summarize(m: LoopMeasure): string {
   const lines = [
     `origin ${m.originChain} included ${m.includedAt - m.sentAt} ms after send`,
-    `reactive fire seen ${m.firedSeenAt - m.includedAt} ms after inclusion (block ts +${m.firedBlockTs - m.originBlockTs}s)`,
+    `reactive fire seen ${m.firedSeenAt - m.sentAt} ms after send (block ts ${m.firedBlockTs - m.originBlockTs <= 0 ? "same second" : `+${m.firedBlockTs - m.originBlockTs}s`})`,
   ];
   for (const k of CHAINS) {
     const f = m.freezes[k];
     lines.push(
-      `${k} frozen ${f.seenAt - m.includedAt} ms after origin inclusion` +
+      `${k} frozen ${f.seenAt - m.sentAt} ms after send` +
         (f.blockTs !== null ? ` (block ts +${f.blockTs - m.originBlockTs}s)` : ""),
     );
   }

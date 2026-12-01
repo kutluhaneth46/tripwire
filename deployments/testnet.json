@@ -1,0 +1,42 @@
+{
+  "network": "testnet",
+  "tripwire": {
+    "address": "0x72b58596438fdf1f990cadead6ae7350e4590392",
+    "block": 9712171,
+    "tx": "0xbd13332fad831382fabb863f053ee2826f1b513fe645f2c1f9147ab01395611e"
+  },
+  "vaults": {
+    "base": {
+      "chainId": 84532,
+      "vault": "0xaf5bf4c3752103a145fde175c7dcecc9bb7e4628",
+      "token": "0x09eab70e29ee8671603ab16ddce22f1936177a67",
+      "block": 66124998,
+      "tx": "0x5873713aa452cc905aa198d46ca906aef8b9ae89aaa29bca986be37ecd56d3fa",
+      "tokenTx": "0xbb839015182c892568a6e552b21830c01549edad4040e7e019cb00cd5cd31531"
+    },
+    "unichain": {
+      "chainId": 1301,
+      "vault": "0xaf5bf4c3752103a145fde175c7dcecc9bb7e4628",
+      "token": "0x09eab70e29ee8671603ab16ddce22f1936177a67",
+      "block": 69294442,
+      "tx": "0x740989d9efdd6a5bf154c6cc3ff98020d83b19fe3a45b6c88913fbe680fc0762",
+      "tokenTx": "0x4cf98e1fda717dbc2bd4faad6d35411ba2e79d5168eff0ad841492d8ae4f4ce1"
+    }
+  },
+  "roles": {
+    "owner": "0xbF5202CcAe474fd0b039adc43287E749FDcF9b41",
+    "agent": "0xeE6e4005287e09A6aA32e21D51296D583c8ab00c",
+    "hosting": "0x93EA5ac6F4B139576e080114945A60E200ab049c",
+    "api": "0xD80eDd5CE0A2Ead37A2f7B45ef184463431CaCE3",
+    "safe": "0x8553d5EB07cf9D0CC220Dd9696b04f68e4154267",
+    "attacker": "0x113506AF31905a8E9848421B9cec05a8da9C3675"
+  },
+  "rules": {
+    "budget": "500000000",
+    "window": 3600,
+    "burstMax": 4,
+    "burstWindow": 60,
+    "allowlistOn": true,
+    "doublePayOn": true
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "2026-12-01T17-42-50-168Z-budget",
+  "scenario": "budget",
+  "startedAt": "2026-12-01T17:42:50.168Z",
+  "steps": [
+    {
+      "label": "Agent pays 190 tUSD on base",
+      "chain": "base",
+      "tx": "0x6cac39b471690d2f07e21794e039b92a44d4ac4291de3a34c3a11abb688333f9",
+      "url": "https://sepolia.basescan.org/tx/0x6cac39b471690d2f07e21794e039b92a44d4ac4291de3a34c3a11abb688333f9"
+    },
+    {
+      "label": "Agent pays 190 tUSD on unichain",
+      "chain": "unichain",
+      "tx": "0xf7896d06bfb58db0f293e2cfb180a68f33f97c9652b2b5f10dd8212dcbe8b119",
+      "url": "https://sepolia.uniscan.xyz/tx/0xf7896d06bfb58db0f293e2cfb180a68f33f97c9652b2b5f10dd8212dcbe8b119"
+    },
+    {
+      "label": "Agent pays 150 tUSD on base",
+      "chain": "base",
+      "tx": "0x873fce335ece7fac13c21b59ab40609a49986dc3d0f22d0654722fddfc0f0c2f",
+      "url": "https://sepolia.basescan.org/tx/0x873fce335ece7fac13c21b59ab40609a49986dc3d0f22d0654722fddfc0f0c2f"
+    },
+    {
+      "label": "Reactive fired incident 3 (GLOBAL_BUDGET)",
+      "chain": "lasna",
+      "tx": "0x75b7c835da4cf96a31338f494a38585d2d0d4380a9373c96e29ca5bf185e2c5e",
+      "url": "https://lasna.reactscan.net/tx/0x75b7c835da4cf96a31338f494a38585d2d0d4380a9373c96e29ca5bf185e2c5e"
+    },
+    {
+      "label": "Freeze callback on base",
+      "chain": "base",
+      "tx": "0x727023de911a0a5330d1c7566b0952a0009adc4a3ea3cbac1622db459031d3f7",
+      "url": "https://sepolia.basescan.org/tx/0x727023de911a0a5330d1c7566b0952a0009adc4a3ea3cbac1622db459031d3f7"
+    },
+    {
+      "label": "Freeze callback on unichain",
+      "chain": "unichain",
+      "tx": "0xffd498d320b1bd5147818778cf863c653f74d0e86c22a564794797123cd7c00c",
+      "url": "https://sepolia.uniscan.xyz/tx/0xffd498d320b1bd5147818778cf863c653f74d0e86c22a564794797123cd7c00c"
+    },
+    {
+      "label": "Owner rearm requested on base",
+      "chain": "base",
+      "tx": "0x905f4d09fe4f945baf450f5984c8f83df4b3f2ced5903097c5db6b7278495e26",
+      "url": "https://sepolia.basescan.org/tx/0x905f4d09fe4f945baf450f5984c8f83df4b3f2ced5903097c5db6b7278495e26"
+    }
+  ],
+  "loop": {
+    "originChain": "base",
+    "originTx": "0x873fce335ece7fac13c21b59ab40609a49986dc3d0f22d0654722fddfc0f0c2f",
+    "sentAt": 1796146977673,
+    "includedAt": 1796146980639,
+    "originBlockTs": 1796146978,
+    "incident": 3,
+    "reason": 4,
+    "reactiveTx": "0x75b7c835da4cf96a31338f494a38585d2d0d4380a9373c96e29ca5bf185e2c5e",
+    "firedSeenAt": 1796146981713,
+    "firedBlockTs": 1796146977,
+    "freezes": {
+      "base": {
+        "seenAt": 1796146980675,
+        "callbackTx": "0x727023de911a0a5330d1c7566b0952a0009adc4a3ea3cbac1622db459031d3f7",
+        "blockTs": 1796146978
+      },
+      "unichain": {
+        "seenAt": 1796146980921,
+        "callbackTx": "0xffd498d320b1bd5147818778cf863c653f74d0e86c22a564794797123cd7c00c",
+        "blockTs": 1796146980
+      }
+    }
+  },
+  "release": {
+    "requestTx": "0x905f4d09fe4f945baf450f5984c8f83df4b3f2ced5903097c5db6b7278495e26",
+    "requestChain": "base",
+    "includedAt": 1796146985507,
+    "releasedAt": {
+      "base": 1796146986382,
+      "unichain": 1796146988308
+    }
+  }
+}

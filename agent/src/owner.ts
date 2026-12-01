@@ -9,7 +9,7 @@
 import { formatEther, type Address } from "viem";
 import { tripwireAbi } from "./abi.ts";
 import { CHAINS, ownerCall, tripwireState, vaultState, topUp, toUnits, loadDeployment } from "./chain.ts";
-import { destClient, destTx, lasnaClient, lasnaWallet, lasnaTx, fmtUsd, REASONS, type ChainKey } from "./config.ts";
+import { destClient, destTx, lasnaClient, lasnaWallet, LASNA_TIP, lasnaTx, fmtUsd, REASONS, type ChainKey } from "./config.ts";
 
 const d = loadDeployment();
 
@@ -47,6 +47,7 @@ async function main() {
     case "allow": {
       const lw = lasnaWallet("deployer");
       const hash = await lw.writeContract({
+        maxPriorityFeePerGas: LASNA_TIP,
         address: d.tripwire.address,
         abi: tripwireAbi,
         functionName: "setAllowed",

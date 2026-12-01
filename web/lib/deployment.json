@@ -2,25 +2,25 @@
   "network": "testnet",
   "tripwire": {
     "address": "0x72b58596438fdf1f990cadead6ae7350e4590392",
-    "block": 17,
-    "tx": "0xb95775b41110033da5160048128e00072059917002a4fba72734aa8083e4e61e"
+    "block": 9712171,
+    "tx": "0xbd13332fad831382fabb863f053ee2826f1b513fe645f2c1f9147ab01395611e"
   },
   "vaults": {
     "base": {
       "chainId": 84532,
-      "vault": "0x09eab70e29ee8671603ab16ddce22f1936177a67",
-      "token": "0x72b58596438fdf1f990cadead6ae7350e4590392",
-      "block": 19,
-      "tx": "0x09015823dca4e0ad874da8374141f646f9e7b09539e4f5c888271e22d93707e7",
-      "tokenTx": "0xc4377c80d076a2557dd7888dd4f5a9dd4aa5e45524006bb54b72f88568bb4e3f"
+      "vault": "0xaf5bf4c3752103a145fde175c7dcecc9bb7e4628",
+      "token": "0x09eab70e29ee8671603ab16ddce22f1936177a67",
+      "block": 66124998,
+      "tx": "0x5873713aa452cc905aa198d46ca906aef8b9ae89aaa29bca986be37ecd56d3fa",
+      "tokenTx": "0xbb839015182c892568a6e552b21830c01549edad4040e7e019cb00cd5cd31531"
     },
     "unichain": {
       "chainId": 1301,
-      "vault": "0x09eab70e29ee8671603ab16ddce22f1936177a67",
-      "token": "0x72b58596438fdf1f990cadead6ae7350e4590392",
-      "block": 22,
-      "tx": "0x74990a968a053e71329b46389ac5b9f17d4b4f9236091d842001c671cf07b7b8",
-      "tokenTx": "0xd2409029a9ad3ff2c5616808824296bcf433041321c31b864b16c0f81c88168c"
+      "vault": "0xaf5bf4c3752103a145fde175c7dcecc9bb7e4628",
+      "token": "0x09eab70e29ee8671603ab16ddce22f1936177a67",
+      "block": 69294442,
+      "tx": "0x740989d9efdd6a5bf154c6cc3ff98020d83b19fe3a45b6c88913fbe680fc0762",
+      "tokenTx": "0x4cf98e1fda717dbc2bd4faad6d35411ba2e79d5168eff0ad841492d8ae4f4ce1"
     }
   },
   "roles": {

@@ -95,6 +95,9 @@ export function destClient(key: ChainKey) {
   return createPublicClient({ chain: d.chain, transport: http(d.rpc), pollingInterval: POLL });
 }
 
+/** Lasna refuses transactions with a zero priority tip, and its node suggests zero, so every Lasna write sets this. */
+export const LASNA_TIP = 1_000_000_000n;
+
 export function lasnaWallet(role: string) {
   return createWalletClient({ chain: lasna, transport: http(lasna.rpcUrls.default.http[0]), account: account(role) });
 }

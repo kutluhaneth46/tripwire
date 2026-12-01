@@ -1,0 +1,94 @@
+{
+  "id": "2026-12-01T17-43-10-363Z-burst",
+  "scenario": "burst",
+  "startedAt": "2026-12-01T17:43:10.363Z",
+  "steps": [
+    {
+      "label": "Looping agent payment 1 on base",
+      "chain": "base",
+      "tx": "0x63ececdc3dc8ccefbd6f1e29d6ec49ab4834f1903aa8f88790396e18ce444ae5",
+      "url": "https://sepolia.basescan.org/tx/0x63ececdc3dc8ccefbd6f1e29d6ec49ab4834f1903aa8f88790396e18ce444ae5"
+    },
+    {
+      "label": "Looping agent payment 2 on unichain",
+      "chain": "unichain",
+      "tx": "0x5db795606f9964070bc0ae25513cc3188de304cc9c12af615d81ffea561505b3",
+      "url": "https://sepolia.uniscan.xyz/tx/0x5db795606f9964070bc0ae25513cc3188de304cc9c12af615d81ffea561505b3"
+    },
+    {
+      "label": "Looping agent payment 3 on base",
+      "chain": "base",
+      "tx": "0xa2588e7c1566227f3b8191e025c86a5a4263f743a670cd4e08f9489d838af5f4",
+      "url": "https://sepolia.basescan.org/tx/0xa2588e7c1566227f3b8191e025c86a5a4263f743a670cd4e08f9489d838af5f4"
+    },
+    {
+      "label": "Looping agent payment 4 on unichain",
+      "chain": "unichain",
+      "tx": "0xd85ff692be572a1dfce9e8059658a3fcac263450d73779cec0b7e10c875f6582",
+      "url": "https://sepolia.uniscan.xyz/tx/0xd85ff692be572a1dfce9e8059658a3fcac263450d73779cec0b7e10c875f6582"
+    },
+    {
+      "label": "Looping agent payment 5 on base",
+      "chain": "base",
+      "tx": "0x0107e3cfb121d20ff3f5c2ab1a8e1a1f5855bd1cff2dea09d5e1205964350e97",
+      "url": "https://sepolia.basescan.org/tx/0x0107e3cfb121d20ff3f5c2ab1a8e1a1f5855bd1cff2dea09d5e1205964350e97"
+    },
+    {
+      "label": "Reactive fired incident 4 (BURST)",
+      "chain": "lasna",
+      "tx": "0x8fbf7f629a35a3f3b8da18c1e8d4b072efb2ad5669f45f4129d07c8bad52b517",
+      "url": "https://lasna.reactscan.net/tx/0x8fbf7f629a35a3f3b8da18c1e8d4b072efb2ad5669f45f4129d07c8bad52b517"
+    },
+    {
+      "label": "Freeze callback on base",
+      "chain": "base",
+      "tx": "0xabd28f55b258d718571f4b45236e081661050c92e75f25c9a065c6950386d08f",
+      "url": "https://sepolia.basescan.org/tx/0xabd28f55b258d718571f4b45236e081661050c92e75f25c9a065c6950386d08f"
+    },
+    {
+      "label": "Freeze callback on unichain",
+      "chain": "unichain",
+      "tx": "0x175dd7ba09f45ba8b0ed478b8cc52f00e0610a3ddc502035c0a44c710198ddb5",
+      "url": "https://sepolia.uniscan.xyz/tx/0x175dd7ba09f45ba8b0ed478b8cc52f00e0610a3ddc502035c0a44c710198ddb5"
+    },
+    {
+      "label": "Owner rearm requested on unichain",
+      "chain": "unichain",
+      "tx": "0x3b1097e2ce21b5a8eef8c52286d9ff866df41ee083150209d31458bdf01924c1",
+      "url": "https://sepolia.uniscan.xyz/tx/0x3b1097e2ce21b5a8eef8c52286d9ff866df41ee083150209d31458bdf01924c1"
+    }
+  ],
+  "loop": {
+    "originChain": "base",
+    "originTx": "0x0107e3cfb121d20ff3f5c2ab1a8e1a1f5855bd1cff2dea09d5e1205964350e97",
+    "sentAt": 1796147000545,
+    "includedAt": 1796147002018,
+    "originBlockTs": 1796147000,
+    "incident": 4,
+    "reason": 5,
+    "reactiveTx": "0x8fbf7f629a35a3f3b8da18c1e8d4b072efb2ad5669f45f4129d07c8bad52b517",
+    "firedSeenAt": 1796147002987,
+    "firedBlockTs": 1796146999,
+    "freezes": {
+      "base": {
+        "seenAt": 1796147002048,
+        "callbackTx": "0xabd28f55b258d718571f4b45236e081661050c92e75f25c9a065c6950386d08f",
+        "blockTs": 1796147001
+      },
+      "unichain": {
+        "seenAt": 1796147003248,
+        "callbackTx": "0x175dd7ba09f45ba8b0ed478b8cc52f00e0610a3ddc502035c0a44c710198ddb5",
+        "blockTs": 1796147002
+      }
+    }
+  },
+  "release": {
+    "requestTx": "0x3b1097e2ce21b5a8eef8c52286d9ff866df41ee083150209d31458bdf01924c1",
+    "requestChain": "unichain",
+    "includedAt": 1796147007287,
+    "releasedAt": {
+      "base": 1796147008417,
+      "unichain": 1796147010281
+    }
+  }
+}
