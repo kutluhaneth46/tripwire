@@ -14,7 +14,6 @@
     "agent": "node src/agent.ts",
     "owner": "node src/owner.ts",
     "scenario": "node src/scenario.ts",
-    "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
