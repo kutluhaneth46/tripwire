@@ -13,3 +13,5 @@ coverage/
 lcov.info
 agent/src/bytecode.json
 deployments/testnet.partial.json
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
