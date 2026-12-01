@@ -70,6 +70,7 @@ export const chainTx = (k: ChainKey, h: string) => `${CHAINS[k].explorer}/tx/${h
 export const chainAddr = (k: ChainKey, a: string) => `${CHAINS[k].explorer}/address/${a}`;
 
 export const REPO = "https://github.com/kutluhaneth46/tripwire";
+export const DEMO = "https://youtu.be/YPknBQr2lD0";
 
 export const LINKS = {
   x: "https://x.com/kutluhaneth",

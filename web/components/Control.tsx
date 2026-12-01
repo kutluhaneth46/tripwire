@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { createWalletClient, custom, type Address, type Chain, type EIP1193Provider } from "viem";
 import { tripwireAbi, tripwireVaultAbi } from "@/lib/abi";
-import { CHAINS, CHAIN_KEYS, DEPLOYMENT, chainTx, lasna, lasnaTx, type ChainKey } from "@/lib/config";
+import { CHAINS, CHAIN_KEYS, DEMO, DEPLOYMENT, chainTx, lasna, lasnaTx, type ChainKey } from "@/lib/config";
 import { short } from "@/lib/format";
 import { useLive } from "@/lib/useLive";
 
@@ -88,7 +88,7 @@ export function Control() {
       </div>
       {account && !isOwner && (
         <div className="notice" style={{ marginBottom: 18 }}>
-          This wallet is not the owner, so the contracts would refuse these calls. Every action here is also shown live on the Live page and in the demo video, and the whole flow can be reproduced with the scripts in the repository.
+          This wallet is not the owner, so the contracts would refuse these calls. Every action here is also shown live on the Live page and in the <a className="link" href={DEMO} target="_blank" rel="noreferrer">demo video</a>, and the whole flow can be reproduced with the scripts in the repository.
         </div>
       )}
 

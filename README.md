@@ -5,6 +5,7 @@
 My payment agent spends from vaults on Base and Unichain. Each vault only knows its own chain, so no single chain can tell that the agent already spent its budget elsewhere, paid the same invoice twice, or is suddenly sending money to a stranger. Tripwire is a reactive contract on Reactive Network that watches every vault at once, keeps the rules no single chain can check, and freezes every vault within seconds when one breaks.
 
 * **Live dashboard:** https://tripwire.kutluhaneth.com
+* **Demo video:** https://youtu.be/YPknBQr2lD0
 * **Track:** Set It and Forget It, Reactive Omni Buildathon
 * **Networks:** Reactive Lasna testnet, Base Sepolia, Unichain Sepolia
 

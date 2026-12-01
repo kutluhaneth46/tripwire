@@ -1,4 +1,4 @@
-import { CHAINS, CHAIN_KEYS, DEPLOYMENT, REPO, chainAddr, lasnaAddr } from "@/lib/config";
+import { CHAINS, CHAIN_KEYS, DEMO, DEPLOYMENT, REPO, chainAddr, lasnaAddr } from "@/lib/config";
 
 export const metadata = { title: "How it works · Tripwire" };
 
@@ -17,6 +17,9 @@ export default function Docs() {
         Tripwire is the piece that sees everything. It is a reactive contract on Reactive Network. It subscribes to every vault
         on every chain, keeps the state that spans chains, and when a rule breaks it sends callbacks that freeze every vault. I
         set it once and leave it running.
+      </p>
+      <p>
+        A <a className="link" href={DEMO} target="_blank" rel="noreferrer">demo video</a> walks through a live leaked key on testnet, the freeze on both chains, and the owner console.
       </p>
 
       <h2>The loop</h2>

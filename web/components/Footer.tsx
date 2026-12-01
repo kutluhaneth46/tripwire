@@ -1,4 +1,4 @@
-import { LINKS, REPO } from "@/lib/config";
+import { DEMO, LINKS, REPO } from "@/lib/config";
 import { GithubIcon, GlobeIcon, TelegramIcon, XIcon } from "./Icons";
 
 export function Footer() {
@@ -8,6 +8,8 @@ export function Footer() {
         <div>
           Developed by <b>KutluhanEth</b>
           <span className="dim"> · Tripwire for the Reactive Omni Buildathon · </span>
+          <a className="link" href={DEMO} target="_blank" rel="noreferrer">demo video</a>
+          <span className="dim"> · </span>
           <a className="link" href={REPO} target="_blank" rel="noreferrer">source</a>
         </div>
         <nav className="socials" aria-label="KutluhanEth links">
