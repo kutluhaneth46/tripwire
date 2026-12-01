@@ -56,6 +56,9 @@ async function trip(run: Run, chain: ChainKey, hash: Hex, sentAt: number, from: 
 }
 
 async function rearm(run: Run, chain: ChainKey) {
+  // For screen recordings: hold the frozen state until a gate file appears, so the narration can catch up.
+  const gate = process.env.TRIPWIRE_REARM_GATE;
+  if (gate) while (!existsSync(gate)) await sleep(200);
   await sleep(2000);
   const { hash } = await ownerCall(d, chain, "requestRearm");
   const inc = await waitIncluded(chain, hash);

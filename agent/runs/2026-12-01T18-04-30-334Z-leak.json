@@ -1,0 +1,81 @@
+{
+  "id": "2026-12-01T18-04-30-334Z-leak",
+  "scenario": "leak",
+  "startedAt": "2026-12-01T18:04:30.334Z",
+  "steps": [
+    {
+      "label": "Leaked key pays the attacker 200 tUSD on Base",
+      "chain": "base",
+      "tx": "0x47b6dec645f74b2dede8634e8fc08cc15844f6c1ad3a7a53117fbadb46ef8a3c",
+      "url": "https://sepolia.basescan.org/tx/0x47b6dec645f74b2dede8634e8fc08cc15844f6c1ad3a7a53117fbadb46ef8a3c"
+    },
+    {
+      "label": "Reactive fired incident 8 (UNLISTED_PAYEE)",
+      "chain": "lasna",
+      "tx": "0x2124879f959442b42e85ed33a9b8c71596165462a7f42e2a1cdecfaf20e6702b",
+      "url": "https://lasna.reactscan.net/tx/0x2124879f959442b42e85ed33a9b8c71596165462a7f42e2a1cdecfaf20e6702b"
+    },
+    {
+      "label": "Freeze callback on base",
+      "chain": "base",
+      "tx": "0x72efd7a25c89964f5fa4d7260bdaaa0c7ebd9e54eb269cbfd20451e4fc34e726",
+      "url": "https://sepolia.basescan.org/tx/0x72efd7a25c89964f5fa4d7260bdaaa0c7ebd9e54eb269cbfd20451e4fc34e726"
+    },
+    {
+      "label": "Freeze callback on unichain",
+      "chain": "unichain",
+      "tx": "0x58cf0c16efb2675d889398d354beb0a3672515df142c4d7472722c286df393c3",
+      "url": "https://sepolia.uniscan.xyz/tx/0x58cf0c16efb2675d889398d354beb0a3672515df142c4d7472722c286df393c3"
+    },
+    {
+      "label": "Attacker tries Unichain next: refused, vault frozen",
+      "chain": "unichain",
+      "tx": "0xc77de1432b6f22beba62c1869d3defe176ada7604ae946a46585de99a5484648",
+      "url": "https://sepolia.uniscan.xyz/tx/0xc77de1432b6f22beba62c1869d3defe176ada7604ae946a46585de99a5484648"
+    },
+    {
+      "label": "Owner rearm requested on unichain",
+      "chain": "unichain",
+      "tx": "0xfb1ba1694ba063a555497287e4b88c9e11f2c06c316ec05d2f9c24ddefadb18b",
+      "url": "https://sepolia.uniscan.xyz/tx/0xfb1ba1694ba063a555497287e4b88c9e11f2c06c316ec05d2f9c24ddefadb18b"
+    }
+  ],
+  "loop": {
+    "originChain": "base",
+    "originTx": "0x47b6dec645f74b2dede8634e8fc08cc15844f6c1ad3a7a53117fbadb46ef8a3c",
+    "sentAt": 1796148270905,
+    "includedAt": 1796148271312,
+    "originBlockTs": 1796148271,
+    "incident": 8,
+    "reason": 2,
+    "reactiveTx": "0x2124879f959442b42e85ed33a9b8c71596165462a7f42e2a1cdecfaf20e6702b",
+    "firedSeenAt": 1796148272854,
+    "firedBlockTs": 1796148270,
+    "freezes": {
+      "base": {
+        "seenAt": 1796148272008,
+        "callbackTx": "0x72efd7a25c89964f5fa4d7260bdaaa0c7ebd9e54eb269cbfd20451e4fc34e726",
+        "blockTs": 1796148272
+      },
+      "unichain": {
+        "seenAt": 1796148273794,
+        "callbackTx": "0x58cf0c16efb2675d889398d354beb0a3672515df142c4d7472722c286df393c3",
+        "blockTs": 1796148273
+      }
+    }
+  },
+  "blocked": {
+    "chain": "unichain",
+    "tx": "0xc77de1432b6f22beba62c1869d3defe176ada7604ae946a46585de99a5484648",
+    "status": "reverted"
+  },
+  "release": {
+    "requestTx": "0xfb1ba1694ba063a555497287e4b88c9e11f2c06c316ec05d2f9c24ddefadb18b",
+    "requestChain": "unichain",
+    "includedAt": 1796148297930,
+    "releasedAt": {
+      "base": 1796148299512,
+      "unichain": 1796148300859
+    }
+  }
+}
