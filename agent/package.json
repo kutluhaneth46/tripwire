@@ -1,0 +1,27 @@
+{
+  "name": "tripwire-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Payment agent, owner tools, deploy script and latency scenarios for Tripwire",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "abi": "node scripts/export-abi.ts",
+    "deploy": "node src/deploy.ts",
+    "agent": "node src/agent.ts",
+    "owner": "node src/owner.ts",
+    "scenario": "node src/scenario.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "viem": "2.58.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

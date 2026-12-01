@@ -11,3 +11,5 @@ contracts/broadcast/
 secrets/
 coverage/
 lcov.info
+agent/src/bytecode.json
+deployments/testnet.partial.json

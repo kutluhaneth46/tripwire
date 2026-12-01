@@ -1,0 +1,5 @@
+[
+  { "chain": "base", "payee": "hosting", "amount": "120.00", "ref": "HOST-2026-12", "memo": "December hosting" },
+  { "chain": "unichain", "payee": "api", "amount": "45.50", "ref": "API-2026-12-W1", "memo": "Model API usage, week 1" },
+  { "chain": "base", "payee": "api", "amount": "12.00", "ref": "API-2026-12-EXTRA", "memo": "Overage" }
+]
